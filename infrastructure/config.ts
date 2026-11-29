@@ -6,6 +6,7 @@ import { commonProps } from './commons'
 
 export const frontendConfig: IFrontend = {
   lambdaAtEdgeLogGroupRetention: 3,
+  blockedCountries: ["SG"],
   commonProps: commonProps
 }
 

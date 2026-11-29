@@ -5,6 +5,7 @@ import { ICommonProps } from "../commons"
 
 export interface IFrontend {
   lambdaAtEdgeLogGroupRetention: number
+  blockedCountries: string[]
   commonProps: ICommonProps
 }
 
@@ -118,8 +119,8 @@ export class Frontend {
       },
       restrictions: {
         geoRestriction: {
-          restrictionType: "none",
-          locations: [],
+          restrictionType: this.props.blockedCountries.length > 0 ? "blacklist" : "none",
+          locations: this.props.blockedCountries,
         }
       },
       viewerCertificate: {
