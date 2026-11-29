@@ -72,19 +72,19 @@ jobs:
     needs: infra
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Assume Role via OIDC
-        uses: aws-actions/configure-aws-credentials@v3
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ vars.IAM_ROLE_ARN_OIDC_GITHUB }}
           role-session-name: Github-Actions
           aws-region: ${{ vars.AWS_REGION }}
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Install Dependencies using Mise
+        uses: jdx/mise-action@v3
         with:
-          node-version: 21.6.1
+          version: v2025.10.20
 
       - name: Install node dependencies
         working-directory: frontend
