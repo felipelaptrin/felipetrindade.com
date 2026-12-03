@@ -256,7 +256,7 @@ export class Frontend {
       description: "Runs at edge to add '/index.html' in every uri, allowing users to access paths",
       role: role.arn,
       code: new asset.FileArchive(archiveFile),
-      runtime: lambda.Runtime.NodeJS22dX,
+      runtime: "nodejs26.x",
       handler: "index.handler",
       architectures: ["x86_64"],
       publish: true,
